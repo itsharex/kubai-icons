@@ -21,6 +21,8 @@ packages/*/THIRD-PARTY-NOTICES.txt
 !packages/mygo/LICENSE
 !packages/nsgo/THIRD-PARTY-NOTICES.txt
 !packages/nsgo/LICENSE
+# So does the Rust crate.
+!packages/rust/LICENSE
 site/.next/
 site/out/
 site/next-env.d.ts

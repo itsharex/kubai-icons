@@ -74,6 +74,21 @@ If an icon uses a character the MyGo glyph table lacks, the generator stops; add
 
 Changes to the Go packages come as pull requests from forks, like any other, and are reviewed before they are merged.
 
+### The Rust package
+
+`packages/rust` draws every style and its motion as SVG strings for any Rust renderer. Its icon data is not in git, so generate it before you build. The tests compare every frame with the recorded web motion, and the line icons' stroke widths and colours; without `KUBAI_MOTION_REFERENCE` they skip that part:
+
+```bash
+export KUBAI_MOTION_REFERENCE="$(mktemp -d)"
+node packages/rust/generate.mjs --numbers "$KUBAI_MOTION_REFERENCE"
+node tools/flutter-reference.mjs "$KUBAI_MOTION_REFERENCE"
+(cd packages/rust && cargo test)
+```
+
+The line and two-tone runtime is ported from `packages/go/flat`, and its data comes from `packages/go/flat.mjs`, so a change to either motion there needs the same change here. The layered icons come from the same drawings and keyframes as the Flutter package's (`tools/flutter-layered.mjs`), which `packages/rust/layered.mjs` writes as SVG; `src/layered` plays them as `packages/flutter/lib/src/layered` does.
+
+CI also runs rustfmt and clippy, in the Rust release pinned in `.github/workflows/ci.yml`, and the tests on the oldest release `packages/rust/Cargo.toml` promises.
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill
